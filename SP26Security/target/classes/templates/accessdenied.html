@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Truy cập bị từ chối</title>
+    <style>
+        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f0f2f5; }
+        .container { text-align: center; background: white; padding: 48px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { font-size: 72px; color: #e74c3c; margin: 0; }
+        h2 { color: #333; }
+        p { color: #666; }
+        a { display: inline-block; margin-top: 16px; padding: 10px 24px; background: #1877f2; color: white; text-decoration: none; border-radius: 4px; }
+        a:hover { background: #166fe5; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>403</h1>
+        <h2>Truy cập bị từ chối!</h2>
+        <p th:text="${message}">Bạn không có quyền truy cập trang này.</p>
+        <p>Vui lòng liên hệ quản trị viên hoặc đăng nhập bằng tài khoản có quyền phù hợp.</p>
+        <a href="/">Về trang chủ</a>
+    </div>
+</body>
+</html>

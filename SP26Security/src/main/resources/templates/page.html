@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>FPT Polytechnic</title>
+
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">Home</a>
+        <a href="/poly/url0">URL0</a>
+        <a href="/poly/url1">URL1 (Auth)</a>
+        <a href="/poly/url2">URL2 (USER)</a>
+        <a href="/poly/url3">URL3 (ADMIN)</a>
+        <a href="/poly/url4">URL4 (USER|ADMIN)</a>
+        <a href="/logout" class="logout">Đăng xuất</a>
+    </div>
+    <div class="card">
+        <h3 th:text="${message}">Welcome</h3>
+        <div class="info" th:if="${@auth.authenticated}">
+            <ul>
+                <li><strong>Username:</strong> <span th:text="${@auth.username}"></span></li>
+                <li><strong>Roles:</strong> <span th:text="${@auth.roles}"></span></li>
+                <li><strong>Authenticated:</strong> <span th:text="${@auth.authenticated}"></span></li>
+                <li th:if="${@auth.admin}">
+                    <strong>🔧 <a href="#">Administration</a></strong>
+                </li>
+            </ul>
+        </div>
+        <p th:unless="${@auth.authenticated}">Bạn chưa đăng nhập. <a href="/login/form">Đăng nhập ngay</a></p>
+    </div>
+</body>
+</html>

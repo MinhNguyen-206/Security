@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Đăng nhập</title>
+<!--    <style>-->
+<!--        body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background: #f0f2f5; }-->
+<!--        .login-form { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 320px; }-->
+<!--        h2 { text-align: center; color: #333; margin-bottom: 24px; font-size: 18px; }-->
+<!--        input { width: 100%; padding: 10px; margin: 8px 0 16px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box; }-->
+<!--        button { width: 100%; padding: 12px; background: #1877f2; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }-->
+<!--        button:hover { background: #166fe5; }-->
+<!--        .msg { text-align: center; color: #e74c3c; margin-bottom: 12px; }-->
+<!--    </style>-->
+</head>
+<body>
+    <div class="login-form">
+        <h2>FPT Polytechnic - Đăng Nhập</h2>
+        <p class="msg" th:if="${message}" th:text="${message}"></p>
+        <form method="post" action="/login/check">
+            <label>Username</label>
+            <input type="text" name="username" placeholder="Email" required autofocus />
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Mật khẩu" required />
+            <button type="submit">Đăng nhập</button>
+        </form>
+    </div>
+</body>
+</html>
